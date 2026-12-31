@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1b1f4b">
+<meta name="format-detection" content="telephone=no">
+<title>С Новым годом, любимая</title>
+<style>
+:root{--gold:#ffe3a3;--pink:#ffb3d1;--rainbow:linear-gradient(90deg,#ff6b9d,#ffb84d,#ffe66d,#7cff9b,#6bd5ff,#b38cff,#ff6b9d)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:#121539;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 50% 0%,#3d4a8f 0,#22295e 40%,#121539 80%);color:#fff;font-family:Georgia,'Times New Roman',serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+canvas{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.stars{position:fixed;left:0;top:0;right:0;bottom:0;pointer-events:none;opacity:.7;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#ffe3a3 1px,transparent 1.5px);background-size:79px 79px,137px 137px;background-position:0 0,35px 50px;animation:twinkle 3s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.25}}
+
+section{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:72px 20px;position:relative;text-align:center}
+
+/* ---------- Hero ---------- */
+.hero{flex-direction:column;overflow:hidden}
+.hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;max-width:100%}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;animation:float 14s ease-in-out infinite alternate}
+.blob.a{width:340px;height:340px;background:#ff8fc03a;top:6%;left:-140px}
+.blob.b{width:380px;height:380px;background:#ffe3a32e;bottom:4%;right:-160px;animation-delay:-6s}
+.blob.c{width:260px;height:260px;background:#7cc8ff2a;top:40%;left:55%;animation-delay:-3s}
+@keyframes float{to{transform:translate(40px,-30px) scale(1.12)}}
+.sp{position:absolute;color:var(--gold);font-size:18px;text-shadow:0 0 12px #ffe3a3;opacity:0;animation:sparkle 3.6s ease-in-out infinite}
+@keyframes sparkle{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+
+.eyebrow{letter-spacing:.3em;text-transform:uppercase;font:600 11px Arial,sans-serif;color:var(--gold);margin-bottom:22px}
+h1{font-size:clamp(44px,11vw,104px);line-height:1.12;font-weight:400;margin:0;color:#fff7e0}
+.ch{display:inline-block;opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.4);filter:blur(12px);animation:fly 1.5s cubic-bezier(.34,1.56,.64,1) var(--d) forwards,glow 3.2s ease-in-out calc(var(--d) + 1.5s) infinite alternate}
+@keyframes fly{to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes glow{from{text-shadow:0 0 14px #ffd27a66,0 0 2px #fff}to{text-shadow:0 0 36px #ff8fc0aa,0 0 70px #ffd27a66,0 0 2px #fff}}
+
+.rainbow{width:min(360px,72%);height:3px;margin:28px auto 0;border-radius:3px;background:var(--rainbow);background-size:200% 100%;box-shadow:0 0 14px #ffffff55;transform:scaleX(0);animation:grow 1.4s cubic-bezier(.2,.8,.2,1) 2.4s forwards,flow 5s linear 2.4s infinite}
+@keyframes grow{to{transform:scaleX(1)}}
+@keyframes flow{to{background-position:200% 0}}
+.fadeup{animation:up 1.2s ease 2.8s both}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero p{font-size:clamp(17px,3vw,23px);line-height:1.7;color:#f3eefa;max-width:650px;margin:26px auto 0}
+.date{margin-top:30px;color:var(--gold);font-size:clamp(18px,5.5vw,42px);letter-spacing:.08em;text-shadow:0 0 20px #ffd27a55}
+.scroll{position:absolute;bottom:24px;left:0;right:0;z-index:2;font:600 10px Arial,sans-serif;letter-spacing:.2em;color:#e8e2f5;opacity:.85;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+
+/* ---------- Panels ---------- */
+.panel{position:relative;z-index:2;max-width:760px;width:100%;padding:clamp(28px,6vw,56px) clamp(20px,5vw,56px);border:1px solid #ffe3a366;background:linear-gradient(145deg,#ffffff1f,#ffffff0a);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:24px;box-shadow:0 25px 80px #0006,inset 0 0 40px #ffb3d10d}
+/* радужные линии, которые прилетают сверху и снизу */
+.panel::before,.panel::after{content:"";position:absolute;height:2px;width:38%;border-radius:2px;background:linear-gradient(90deg,transparent,#ff6b9d,#ffe66d,#7cff9b,#6bd5ff,#b38cff,transparent);box-shadow:0 0 12px #ffffffaa;opacity:0;pointer-events:none}
+.panel::before{top:-1px;left:-40%}
+.panel::after{bottom:-1px;right:-40%}
+.panel.in::before{animation:streak 1.8s cubic-bezier(.3,.7,.3,1) .15s forwards}
+.panel.in::after{animation:streak2 1.8s cubic-bezier(.3,.7,.3,1) .6s forwards}
+@keyframes streak{0%{left:-40%;opacity:0}12%{opacity:1}100%{left:105%;opacity:0}}
+@keyframes streak2{0%{right:-40%;opacity:0}12%{opacity:1}100%{right:105%;opacity:0}}
+
+h2{font-weight:400;font-size:clamp(30px,7vw,54px);line-height:1.2;margin:0 0 24px;padding-bottom:.08em;background:linear-gradient(120deg,#fff5d9,#ffe3a3 45%,#ffb3d1 80%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.message{font-size:clamp(17px,3.2vw,23px);line-height:1.8;color:#f5f1fa}
+.message em{color:var(--pink);font-style:normal}
+.reveal{opacity:0;transform:translateY(40px) scale(.98);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- Каталог ---------- */
+.catalog{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:30px}
+@media(min-width:640px){.catalog{grid-template-columns:repeat(3,1fr)}}
+.card{cursor:pointer;padding:20px 12px;border-radius:18px;background:linear-gradient(160deg,#ffe3a31f,#ff9ec218);border:1px solid #ffe3a344;transition:transform .35s,box-shadow .35s,background .35s;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;touch-action:manipulation}
+.card:hover,.card:active{transform:translateY(-4px) scale(1.02)}
+.card .em{font-size:34px}
+.card b{font-weight:400;color:var(--gold);font-size:18px}
+.card p{margin:0;font:14px/1.5 Arial,sans-serif;color:#f1e9f7;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s,opacity .5s}
+.card.on{border:1px solid transparent;background:linear-gradient(160deg,#2a2f66,#241f4f) padding-box,var(--rainbow) border-box;box-shadow:0 0 28px #ffb3d155}
+.card.on p{max-height:140px;opacity:1}
+
+/* ---------- Хронология ---------- */
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:36px}
+.moment{padding:20px 10px;border-top:1px solid #ffe3a3aa;border-bottom:1px solid #ffe3a344}
+.moment strong{display:block;font-size:clamp(19px,4vw,29px);color:var(--gold);font-weight:400;margin-bottom:8px}
+.moment span{font:11px Arial,sans-serif;letter-spacing:.12em;color:#e0dbec;text-transform:uppercase}
+.small{font:12px Arial,sans-serif;color:#d6d1e6;letter-spacing:.06em;margin-top:22px}
+
+/* ---------- Кнопки ---------- */
+button{margin-top:30px;border:1px solid var(--gold);background:linear-gradient(90deg,#ffe3a326,#ffb3d126);color:#fff3cf;padding:14px 26px;border-radius:50px;font:600 13px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:transform .25s,background .25s;touch-action:manipulation}
+button:hover,button:active{background:#ffe3a338;transform:translateY(-2px)}
+button:disabled{opacity:.75;cursor:default;transform:none}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* ---------- Кнопки управления салютом и сердцем ---------- */
+.ctrl{position:fixed;right:14px;top:calc(14px + env(safe-area-inset-top,0px));z-index:10;display:flex;flex-direction:column;gap:10px}
+.ctrl button{margin:0;width:50px;height:50px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;letter-spacing:0;text-transform:none;background:#1b1f4bcc;border:1px solid #ffe3a388;box-shadow:0 6px 20px #0006;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .25s,box-shadow .25s,opacity .25s,border-color .25s}
+.ctrl button:hover,.ctrl button:active{transform:scale(1.08);background:#1b1f4bee}
+.ctrl button.off{opacity:.45}
+.ctrl button.on{box-shadow:0 0 22px #ff8fc0aa;border-color:#ff8fc0}
+
+/* ---------- Олени и стих ---------- */
+.deer-row{display:flex;justify-content:center;gap:8px;min-height:84px;margin-top:20px;font-size:clamp(30px,8vw,46px)}
+.deer-row span{display:inline-block;opacity:0}
+.deer-row.go span{animation:drop 1.2s cubic-bezier(.3,1.3,.5,1) forwards;animation-delay:calc(var(--i) * .22s)}
+@keyframes drop{0%{opacity:1;transform:translateY(-300px) rotate(-25deg)}55%{opacity:1;transform:translateY(10px) rotate(5deg)}75%{opacity:1;transform:translateY(-10px) rotate(-2deg)}100%{opacity:1;transform:none}}
+.poem{display:none;margin-top:28px;font-size:clamp(17px,3.2vw,21px);line-height:1.9;color:#fbf3ff;font-style:italic}
+.poem.show{display:block}
+.stanza{margin:0 0 24px}
+.ln{display:block;opacity:0;transform:translateX(var(--sx,0)) translateY(8px);filter:blur(6px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.8,.2,1),filter 1.1s ease}
+.poem.show .ln{opacity:1;transform:none;filter:none}
+
+/* ---------- Секрет и финал ---------- */
+.hidden-note{display:none;margin:26px auto 0;max-width:560px;color:#ffd9ea;font-size:19px;line-height:1.8}
+.hidden-note.show{display:block;animation:appear 1s ease}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.signature{margin-top:30px;color:var(--gold);font-size:24px;font-style:italic}
+
+@media(max-width:520px){
+ .timeline{grid-template-columns:1fr;gap:8px}
+ .moment{padding:12px}
+ section{padding:60px 16px}
+ .card{min-height:130px}
+}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<canvas id="fx"></canvas>
+<div class="ctrl">
+ <button id="btnFw" class="on" aria-pressed="true" aria-label="Салют вкл/выкл" title="Салют вкл/выкл">🎆</button>
+ <button id="btnHeart" class="off" aria-pressed="false" aria-label="Большое сердце вкл/выкл" title="Большое сердце">❤️</button>
+</div>
+
+<section class="hero">
+ <div class="blob a"></div><div class="blob b"></div><div class="blob c"></div>
+ <span class="sp" style="top:14%;left:10%">✦</span>
+ <span class="sp" style="top:22%;right:12%;animation-delay:1s">✦</span>
+ <span class="sp" style="top:62%;left:8%;animation-delay:2s">✧</span>
+ <span class="sp" style="top:70%;right:9%;animation-delay:.5s">✦</span>
+ <div class="hero-inner">
+  <div class="eyebrow">одна история · два сердца · бесконечно много надежды</div>
+  <h1 id="title"></h1>
+  <div class="rainbow"></div>
+  <p class="fadeup">Пусть этот год начнётся не просто с красивых огней в небе, а с тепла, которое мы бережём друг для друга.</p>
+  <div class="date fadeup">31 · 12 · 2026 — 01 · 01 · 2027</div>
+ </div>
+ <div class="scroll">ЛИСТАЙ НИЖЕ · ТАМ ЕСТЬ НЕСКОЛЬКО СЛОВ ДЛЯ ТЕБЯ</div>
+</section>
+
+<section>
+ <div class="panel reveal">
+  <div class="eyebrow">моей самой особенной</div>
+  <h2>Айдай, любимая…</h2>
+  <div class="message">
+   В уходящем году было разное. Были улыбки, тёплые моменты, недопонимания и дни, когда нам было непросто. Но сегодня я особенно рад одному: <em>мы снова рядом и снова выбираем друг друга.</em><br><br>
+   Я не хочу обещать идеальную историю без единой ошибки. Я хочу пожелать нам настоящую историю — где умеют слышать, беречь, прощать и не забывать, почему два человека однажды стали такими важными друг для друга.
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="panel reveal">
+  <div class="eyebrow">каталог моих любимых вещей</div>
+  <h2>Ты — это…</h2>
+  <div class="message" style="font-size:18px">Нажми на карточку, чтобы увидеть, что я в тебе люблю ✨</div>
+  <div class="catalog">
+   <div class="card"><span class="em">✨</span><b>Твоя улыбка</b><p>Она делает самые обычные дни светлыми.</p></div>
+   <div class="card"><span class="em">😂</span><b>Твой смех</b><p>Лучший звук, который я хочу слышать каждый день.</p></div>
+   <div class="card"><span class="em">💗</span><b>Твоя забота</b><p>Ты умеешь беречь то, что дорого.</p></div>
+   <div class="card"><span class="em">🌙</span><b>Твоя доброта</b><p>Ты видишь в людях самое хорошее.</p></div>
+   <div class="card"><span class="em">🔥</span><b>Твоя сила</b><p>Ты умеешь мечтать и идти к своим целям.</p></div>
+   <div class="card"><span class="em">🎄</span><b>Наш год</b><p>Пусть 2027-й станет самым тёплым в нашей истории.</p></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="panel reveal">
+  <div class="eyebrow">наша маленькая хронология</div>
+  <h2>Даты, которые греют</h2>
+  <div class="message">Некоторые дни становятся особенными не потому, что они отмечены в календаре, а потому, что в них начинается что-то дорогое.</div>
+  <div class="timeline">
+   <div class="moment"><strong>14 октября</strong><span>Начало нашей истории</span></div>
+   <div class="moment"><strong>14 ноября</strong><span>Первый месяц</span></div>
+   <div class="moment"><strong>14 декабря</strong><span>Ещё одна глава</span></div>
+  </div>
+  <div class="small">И пусть впереди будет ещё много дат, которые мы захотим запомнить.</div>
+ </div>
+</section>
+
+<section>
+ <div class="panel reveal">
+  <div class="eyebrow">стих для тебя</div>
+  <h2>Для моей Айдай</h2>
+  <div class="message" style="font-size:18px">Нажми на кнопку — и олени Санты выстроятся в ряд, чтобы прочитать тебе стих ✨</div>
+  <div class="deer-row" id="deer">
+   <span style="--i:0">🦌</span><span style="--i:1">🦌</span><span style="--i:2">🦌</span><span style="--i:3">🦌</span><span style="--i:4">🦌</span>
+  </div>
+  <button id="poemBtn">Прочитать стих 🦌</button>
+  <div class="poem" id="poem">
+   <div class="stanza">
+    <span class="ln">Сенсиз калуу кайгы менен күрөшү.</span>
+    <span class="ln">Көрксүз болуп өмүрүмдүн мүнөтү</span>
+    <span class="ln">Карегиңдин кооздугуна тең келбес,</span>
+    <span class="ln">Мыкты делген Да Винчинин сүрөтү.</span>
+   </div>
+   <div class="stanza">
+    <span class="ln">Бакты берсе сезимдердин сырлары,</span>
+    <span class="ln">Шыңгыр күлкүң кулагымдын жыргалы.</span>
+    <span class="ln">Сездире албас сага болгон сүйүүмдү,</span>
+    <span class="ln">Сүйүү толгон укмуш Пушкин ырлары.</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="panel reveal">
+  <div class="eyebrow">моё новогоднее желание</div>
+  <h2>Пусть сбудется…</h2>
+  <div class="message">
+   Я хочу, чтобы Всевышний даровал тебе крепкое здоровье, светлые дни и покой в душе, чтобы каждая мечта, которую ты загадываешь, начинала сбываться.<br><br>
+   Пусть в новом году рядом всегда будут люди, с которыми тебе легко и тепло. Пусть твоя улыбка никогда не гаснет.
+  </div>
+  <button id="secretBtn">Открыть маленький секрет ✨</button>
+  <div class="hidden-note" id="secret">Моё самое тёплое желание на этот год — чтобы мы научились делать друг друга счастливее не только в праздники, но и в самые обычные дни. Я рад, что ты есть в моей жизни, Айдай. ❤️</div>
+ </div>
+</section>
+
+<section>
+ <div class="panel reveal">
+  <div class="eyebrow">с первым рассветом нового года</div>
+  <h2>С Новым годом,<br>моя Айдай!</h2>
+  <div class="message">Пусть 2027-й будет для нас годом доброты, доверия, красивых воспоминаний и новых счастливых страниц. Спасибо, что мы смогли помириться. Давай беречь то хорошее, что есть между нами, и создавать ещё больше.</div>
+  <div class="signature">С нежностью, Кутман</div>
+  <button id="again">Ещё немного праздничных огней ✨</button>
+ </div>
+</section>
+
+<script>
+/* ---------- Заголовок: буквы влетают с разных сторон ---------- */
+const title=document.getElementById('title');
+const txt='С Новым годом, любимая';
+let letterIndex=0;
+title.innerHTML=[...txt].map(c=>{
+ if(c===' ')return ' ';
+ const side=Math.random()<.5?-1:1;
+ const x=(Math.random()*2-1)*420;
+ const y=side*(160+Math.random()*200);
+ const r=(Math.random()*2-1)*140;
+ const d=(0.25+letterIndex*0.085).toFixed(2);
+ letterIndex++;
+ return `<span class="ch" style="--x:${x.toFixed(0)}px;--y:${y.toFixed(0)}px;--r:${r.toFixed(0)}deg;--d:${d}s">${c}</span>`;
+}).join('');
+
+/* ---------- Canvas: кометы с радужным хвостом, звёздные салюты, сердца ---------- */
+const cv=document.getElementById('fx'),ctx=cv.getContext('2d');
+let W=0,H=0,dpr=1,parts=[],comets=[];
+function fit(){
+ dpr=Math.min(window.devicePixelRatio||1,2);
+ W=window.innerWidth;H=window.innerHeight;
+ cv.width=W*dpr;cv.height=H*dpr;
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+fit();
+window.addEventListener('resize',fit);
+window.addEventListener('orientationchange',()=>setTimeout(fit,300));
+
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const maxParts=()=>(W<520?900:1600);
+function addP(p){if(parts.length<maxParts())parts.push(p)}
+
+function star(x,y,r,rot){
+ ctx.beginPath();
+ for(let i=0;i<10;i++){
+  const a=rot+i*Math.PI/5,rr=i%2?r*.45:r;
+  const px=x+Math.cos(a)*rr,py=y+Math.sin(a)*rr;
+  if(i)ctx.lineTo(px,py);else ctx.moveTo(px,py);
+ }
+ ctx.closePath();
+ ctx.fill();
+}
+
+function explode(x,y,h,n,spread){
+ for(let i=0;i<n;i++){
+  const a=rnd(0,Math.PI*2),s=rnd(1.2,2.8)*spread;
+  addP({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,f:.962,g:.03,life:0,max:rnd(80,115),
+        h:(h+i*(360/n)+rnd(-8,8)+360)%360,r:rnd(1.6,2.8),rot:rnd(0,6.28),vr:rnd(-.08,.08)});
+ }
+}
+
+function heartBurst(x,y){
+ const sc=Math.min(1,W/420)*8.5;
+ for(let i=0;i<120;i++){
+  const t=Math.PI*2*i/120;
+  const hx=16*Math.pow(Math.sin(t),3);
+  const hy=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
+  addP({x,y,vx:hx*sc*.1,vy:hy*sc*.1,f:.9,g:0,life:0,max:150,
+        h:i*3,r:rnd(2,3.2),rot:rnd(0,6.28),vr:.04});
+ }
+}
+
+function comet(){
+ const tx=rnd(W*.12,W*.88),ty=rnd(H*.12,H*.5);
+ const x0=rnd(W*.05,W*.95),y0=H+30;
+ comets.push({x:x0,y:y0,x0:x0,y0:y0,tx:tx,ty:ty,h:rnd(0,360),t:0,dur:rnd(42,60),trail:[]});
+}
+
+function loop(){
+ ctx.clearRect(0,0,W,H);
+
+ /* кометы */
+ for(let i=comets.length-1;i>=0;i--){
+  const c=comets[i];
+  c.t++;
+  const p=Math.min(1,c.t/c.dur),e=1-Math.pow(1-p,2.4);
+  c.x=c.x0+(c.tx-c.x0)*e;
+  c.y=c.y0+(c.ty-c.y0)*e;
+  c.trail.push(c.x,c.y);
+  if(c.trail.length>44)c.trail.splice(0,2);
+  const n=c.trail.length/2;
+  ctx.lineCap='round';
+  for(let j=1;j<n;j++){
+   const a=j/n;
+   ctx.strokeStyle='hsla('+((c.h+j*5)%360)+',100%,70%,'+(a*.95)+')';
+   ctx.lineWidth=.8+a*2.6;
+   ctx.beginPath();
+   ctx.moveTo(c.trail[(j-1)*2],c.trail[(j-1)*2+1]);
+   ctx.lineTo(c.trail[j*2],c.trail[j*2+1]);
+   ctx.stroke();
+  }
+  ctx.fillStyle='hsl('+c.h+',100%,92%)';
+  star(c.x,c.y,4,c.t*.2);
+  if(p>=1){
+   explode(c.tx,c.ty,c.h,W<520?36:46,1);
+   comets.splice(i,1);
+  }
+ }
+
+ /* частицы: звёздочки со свечением */
+ for(let i=parts.length-1;i>=0;i--){
+  const q=parts[i];
+  q.vx*=q.f;
+  q.vy=q.vy*q.f+q.g;
+  q.x+=q.vx;q.y+=q.vy;
+  q.rot+=q.vr;
+  q.life++;
+  if(q.life>q.max){parts.splice(i,1);continue}
+  const k=q.life/q.max;
+  const a=k<.55?1:Math.max(0,(1-k)/.45);
+  ctx.globalAlpha=a*.28;
+  ctx.fillStyle='hsl('+q.h+',100%,75%)';
+  ctx.beginPath();
+  ctx.arc(q.x,q.y,q.r*2.2,0,Math.PI*2);
+  ctx.fill();
+  ctx.globalAlpha=a;
+  ctx.fillStyle='hsl('+q.h+',100%,84%)';
+  star(q.x,q.y,q.r,q.rot);
+ }
+ ctx.globalAlpha=1;
+ requestAnimationFrame(loop);
+}
+loop();
+
+let fwOn=true,heartOn=false;
+setTimeout(comet,300);
+setTimeout(comet,900);
+setTimeout(comet,1500);
+setInterval(()=>{if(fwOn&&comets.length<3)comet()},1000);
+setInterval(()=>{if(heartOn)heartBurst(W/2,H*.4)},2600);
+
+/* ---------- Появление блоков и линий при прокрутке ---------- */
+if('IntersectionObserver' in window){
+ const io=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+   if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}
+  });
+ },{threshold:.12});
+ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}else{
+ document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+}
+
+/* ---------- Карточки каталога ---------- */
+document.querySelectorAll('.card').forEach(card=>{
+ card.addEventListener('click',()=>card.classList.toggle('on'));
+});
+
+/* ---------- Стих с оленями ---------- */
+const poemBtn=document.getElementById('poemBtn');
+const deer=document.getElementById('deer');
+const poem=document.getElementById('poem');
+poemBtn.addEventListener('click',()=>{
+ poemBtn.disabled=true;
+ poemBtn.textContent='Стих для тебя 💖';
+ deer.classList.add('go');
+ setTimeout(()=>{
+  poem.style.display='block';
+  void poem.offsetWidth;
+  poem.classList.add('show');
+  poem.querySelectorAll('.ln').forEach((l,i)=>{
+   l.style.setProperty('--sx',(i%2?'60px':'-60px'));
+   l.style.transitionDelay=(0.3+i*0.35)+'s';
+  });
+  const r=poem.getBoundingClientRect();
+  explode(r.left+r.width/2,Math.max(120,r.top),rnd(0,360),40,1);
+  setTimeout(comet,500);
+  setTimeout(comet,900);
+ },1500);
+});
+
+/* ---------- Секрет ---------- */
+const secretBtn=document.getElementById('secretBtn');
+const secret=document.getElementById('secret');
+secretBtn.addEventListener('click',()=>{
+ secret.classList.toggle('show');
+ const r=secretBtn.getBoundingClientRect();
+ const cx=r.left+r.width/2,cy=r.top+r.height/2;
+ explode(cx,cy,rnd(0,360),40,1);
+});
+
+/* ---------- Кнопки: салют и большое сердце ---------- */
+const btnFw=document.getElementById('btnFw');
+const btnHeart=document.getElementById('btnHeart');
+btnFw.addEventListener('click',()=>{
+ fwOn=!fwOn;
+ btnFw.setAttribute('aria-pressed',String(fwOn));
+ btnFw.classList.toggle('off',!fwOn);
+});
+btnHeart.addEventListener('click',()=>{
+ heartOn=!heartOn;
+ btnHeart.setAttribute('aria-pressed',String(heartOn));
+ btnHeart.classList.toggle('on',heartOn);
+ btnHeart.classList.toggle('off',!heartOn);
+ if(heartOn)heartBurst(W/2,H*.4);
+});
+
+/* ---------- Финальный салют ---------- */
+document.getElementById('again').addEventListener('click',()=>{
+ for(let i=0;i<8;i++)setTimeout(comet,i*160);
+ setTimeout(()=>explode(W/2,H*.35,rnd(0,360),40,1),1300);
+});
+</script>
+</body>
+</html>
